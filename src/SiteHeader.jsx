@@ -11,7 +11,7 @@ export function SiteHeader({ title, backHref = "/" }) {
           <span className="brand-mark"><Icon name="compass" size={24} /></span>
           <span>{title || "FindYourWay"}</span>
         </a>
-        <a className="header-profile-link" href="/profile" aria-label="Open profile">
+        <a className="header-profile-link" href="/profile/" aria-label="Open profile">
           <span className="avatar">NK</span>
         </a>
       </div>
@@ -25,11 +25,11 @@ export function SubpageNavigation({ active }) {
       <a className={active === "home" ? "active" : ""} href="/">
         <Icon name="home" /><span>Home</span>
       </a>
-      <a className={active === "chat" ? "active" : ""} href="/chat">
+      <a className={active === "chat" ? "active" : ""} href="/chat/">
         <Icon name="sparkles" /><span>AI Guide</span>
       </a>
       <a href="/#favorites"><Icon name="bookmark" /><span>Saved</span></a>
-      <a className={active === "profile" ? "active" : ""} href="/profile">
+      <a className={active === "profile" ? "active" : ""} href="/profile/">
         <Icon name="user" /><span>Profile</span>
       </a>
     </nav>

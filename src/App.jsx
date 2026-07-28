@@ -15,7 +15,7 @@ function Header() {
         <nav className="desktop-nav" aria-label="Primary navigation">
           <a className="active" href="#discover">Discover</a>
           <a href="#favorites">Saved trips</a>
-          <a className="profile-button" href="/profile">
+          <a className="profile-button" href="/profile/">
             <span className="avatar">NK</span>
             <span>My profile</span>
           </a>
@@ -121,7 +121,7 @@ function Assistant() {
       <a
         aria-label="Open travel assistant"
         className="assistant-fab"
-        href="/chat"
+        href="/chat/"
       >
         <Icon name="sparkles" size={23} />
         <span>Ask your travel advisor</span>
@@ -133,12 +133,12 @@ function MobileNavigation({ savedCount }) {
   return (
     <nav className="mobile-nav" aria-label="Mobile navigation">
       <a className="active" href="#top"><Icon name="home" /><span>Home</span></a>
-      <a href="/chat"><Icon name="sparkles" /><span>AI Guide</span></a>
+      <a href="/chat/"><Icon name="sparkles" /><span>AI Guide</span></a>
       <a href="#favorites">
         <span className="nav-icon"><Icon name="bookmark" />{savedCount > 0 && <b>{savedCount}</b>}</span>
         <span>Saved</span>
       </a>
-      <a href="/profile"><Icon name="user" /><span>Profile</span></a>
+      <a href="/profile/"><Icon name="user" /><span>Profile</span></a>
     </nav>
   );
 }
