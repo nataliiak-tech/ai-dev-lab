@@ -1,0 +1,43 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "surface": "#f8f9fb",
+        "on-surface": "#191c1e",
+        "on-surface-variant": "#434654",
+        "surface-variant": "#e1e2e4",
+        "surface-container-lowest": "#ffffff",
+        "surface-container-low": "#f3f4f6",
+        "surface-container-high": "#e7e8ea",
+        "primary": "#003d9b",
+        "primary-fixed": "#dae2ff",
+        "primary-container": "#0052cc",
+        "on-primary": "#ffffff",
+        "on-primary-fixed-variant": "#0040a2",
+        "on-primary-container": "#c4d2ff",
+        "secondary": "#285ab9",
+        "secondary-container": "#709bfe",
+        "secondary-fixed": "#d9e2ff",
+        "on-secondary": "#ffffff",
+        "on-secondary-container": "#003179",
+        "on-secondary-fixed-variant": "#00419d",
+        "tertiary-fixed": "#dae3f0",
+        "on-tertiary-fixed-variant": "#3f4852",
+        "error": "#ba1a1a",
+        "error-container": "#ffdad6",
+        "on-error-container": "#93000a",
+        "outline": "#737685",
+        "outline-variant": "#c3c6d6",
+        "inverse-surface": "#2e3132",
+      },
+      fontFamily: {
+        headline: ["Plus Jakarta Sans", "sans-serif"],
+        body: ["Inter", "sans-serif"],
+      },
+    },
+  },
+  plugins: [],
+};
