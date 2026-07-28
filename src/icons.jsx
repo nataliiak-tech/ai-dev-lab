@@ -56,6 +56,16 @@ export function Icon({ name, size = 24, strokeWidth = 2, className = "" }) {
     ),
     close: <path d="m6 6 12 12M18 6 6 18" />,
     arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
+    back: <path d="M19 12H5M11 18l-6-6 6-6" />,
+    send: <path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13" />,
+    mail: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></>,
+    card: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 10h18M7 15h3" /></>,
+    plane: <path d="m22 2-7 20-3-8-8-3 18-9ZM12 14l4-4" />,
+    bell: <><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" /><path d="M10 21h4" /></>,
+    shield: <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />,
+    chevron: <path d="m9 18 6-6-6-6" />,
+    logout: <><path d="M10 17l5-5-5-5M15 12H3" /><path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5" /></>,
+    camera: <><path d="M14.5 4 16 6h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3l1.5-2h5Z" /><circle cx="12" cy="13" r="3" /></>,
   };
 
   return (

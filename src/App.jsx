@@ -15,10 +15,10 @@ function Header() {
         <nav className="desktop-nav" aria-label="Primary navigation">
           <a className="active" href="#discover">Discover</a>
           <a href="#favorites">Saved trips</a>
-          <button className="profile-button" type="button">
+          <a className="profile-button" href="/profile">
             <span className="avatar">NK</span>
             <span>My profile</span>
-          </button>
+          </a>
         </nav>
       </div>
     </header>
@@ -116,46 +116,16 @@ function DestinationCard({ destination, isSaved, onToggleSave }) {
   );
 }
 
-function Assistant({ isOpen, setIsOpen }) {
+function Assistant() {
   return (
-    <>
-      {isOpen && (
-        <aside className="assistant-panel" aria-label="Travel assistant">
-          <button
-            aria-label="Close travel assistant"
-            className="assistant-close"
-            onClick={() => setIsOpen(false)}
-            type="button"
-          >
-            <Icon name="close" size={18} />
-          </button>
-          <span className="assistant-icon"><Icon name="sparkles" size={22} /></span>
-          <p className="assistant-label">Travel assistant</p>
-          <h2>Need a little inspiration?</h2>
-          <p>Tell me your budget, dates, and the kind of trip you want.</p>
-          <button
-            className="assistant-action"
-            onClick={() => {
-              setIsOpen(false);
-              document.getElementById("destination-search")?.focus();
-            }}
-            type="button"
-          >
-            Start with a destination
-          </button>
-        </aside>
-      )}
-      <button
-        aria-expanded={isOpen}
+      <a
         aria-label="Open travel assistant"
         className="assistant-fab"
-        onClick={() => setIsOpen((current) => !current)}
-        type="button"
+        href="/chat"
       >
         <Icon name="sparkles" size={23} />
         <span>Ask your travel advisor</span>
-      </button>
-    </>
+      </a>
   );
 }
 
@@ -163,12 +133,12 @@ function MobileNavigation({ savedCount }) {
   return (
     <nav className="mobile-nav" aria-label="Mobile navigation">
       <a className="active" href="#top"><Icon name="home" /><span>Home</span></a>
-      <a href="#destination-search"><Icon name="search" /><span>Search</span></a>
+      <a href="/chat"><Icon name="sparkles" /><span>AI Guide</span></a>
       <a href="#favorites">
         <span className="nav-icon"><Icon name="bookmark" />{savedCount > 0 && <b>{savedCount}</b>}</span>
         <span>Saved</span>
       </a>
-      <button type="button"><Icon name="user" /><span>Profile</span></button>
+      <a href="/profile"><Icon name="user" /><span>Profile</span></a>
     </nav>
   );
 }
@@ -177,7 +147,6 @@ export default function App() {
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
   const [saved, setSaved] = useState(new Set([1]));
-  const [assistantOpen, setAssistantOpen] = useState(false);
 
   const filteredDestinations = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -255,7 +224,7 @@ export default function App() {
           <p>Keep your favorite ideas together while you decide where to go.</p>
         </section>
       </main>
-      <Assistant isOpen={assistantOpen} setIsOpen={setAssistantOpen} />
+      <Assistant />
       <MobileNavigation savedCount={saved.size} />
     </>
   );

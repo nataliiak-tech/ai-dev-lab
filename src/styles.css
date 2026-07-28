@@ -336,6 +336,75 @@ main { padding-top: 72px; }
 .assistant-action { width: 100%; min-height: 46px; border: 0; border-radius: 10px; color: white; background: #7046c5; font-weight: 700; }
 .mobile-nav { display: none; }
 
+/* Shared subpages: adapted from Denis's AI Chat and Profile contribution. */
+.subpage { min-height: 100vh; background: #f7f9fc; }
+.subpage main { padding-top: 72px; }
+.subpage-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  border-bottom: 1px solid rgba(223, 225, 230, .85);
+  background: rgba(255, 255, 255, .94);
+  backdrop-filter: blur(18px);
+}
+.subpage-header-inner {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  max-width: 960px;
+  height: 72px;
+  margin: auto;
+  padding: 0 24px;
+}
+.subpage-brand { justify-self: center; }
+.icon-link, .header-profile-link { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 50%; }
+.icon-link:hover { background: var(--surface-muted); }
+.header-profile-link { justify-self: end; }
+
+.chat-main { max-width: 840px; min-height: calc(100vh - 180px); margin: auto; padding: 108px 24px 190px !important; }
+.chat-intro { display: flex; align-items: center; gap: 16px; margin-bottom: 32px; }
+.chat-intro .assistant-icon { flex: 0 0 auto; }
+.chat-intro h1 { margin: 0; font: 800 clamp(1.7rem, 4vw, 2.4rem)/1.15 "Plus Jakarta Sans", sans-serif; letter-spacing: -.04em; color: #14213a; }
+.message-list { display: flex; flex-direction: column; gap: 18px; }
+.message-row { display: flex; align-items: flex-end; gap: 10px; }
+.message-row.user { justify-content: flex-end; }
+.message-avatar { display: grid; flex: 0 0 34px; width: 34px; height: 34px; place-items: center; border-radius: 50%; color: white; background: #7046c5; font-size: .75rem; font-weight: 800; }
+.message-bubble { max-width: min(680px, 82%); padding: 15px 18px; border-radius: 18px 18px 18px 5px; color: #26334a; background: white; box-shadow: 0 5px 20px rgba(20, 40, 75, .07); line-height: 1.6; }
+.message-row.user .message-bubble { border-radius: 18px 18px 5px 18px; color: white; background: var(--primary); }
+.quick-ideas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 2px 0 16px 44px; }
+.quick-ideas button { display: flex; align-items: center; gap: 10px; min-height: 70px; padding: 14px; border: 1px solid #dce4f0; border-radius: 14px; color: #263753; background: white; text-align: left; font-weight: 700; }
+.quick-ideas button svg { flex: 0 0 auto; color: var(--primary); }
+.typing-indicator { display: flex; gap: 5px; padding: 18px; border-radius: 18px 18px 18px 5px; background: white; }
+.typing-indicator i { width: 7px; height: 7px; border-radius: 50%; background: #8a94a6; animation: typing 1s infinite alternate; }
+.typing-indicator i:nth-child(2) { animation-delay: .2s; }
+.typing-indicator i:nth-child(3) { animation-delay: .4s; }
+@keyframes typing { to { opacity: .25; transform: translateY(-3px); } }
+.chat-composer { position: fixed; inset: auto 0 0; z-index: 45; padding: 14px 24px 18px; border-top: 1px solid var(--border); background: rgba(255,255,255,.96); backdrop-filter: blur(18px); }
+.chat-composer-inner { display: grid; grid-template-columns: 1fr 48px; gap: 10px; max-width: 800px; margin: auto; padding: 7px 8px 7px 18px; border: 1px solid var(--border); border-radius: 18px; background: white; }
+.chat-composer textarea { align-self: center; min-height: 28px; max-height: 120px; resize: none; border: 0; outline: 0; color: var(--text); background: transparent; line-height: 1.5; }
+.chat-composer button { display: grid; width: 48px; height: 48px; place-items: center; border: 0; border-radius: 13px; color: white; background: var(--primary); }
+.chat-composer button:disabled { cursor: not-allowed; opacity: .4; }
+.chat-composer > p { max-width: 800px; margin: 7px auto 0; color: #7a8290; text-align: center; font-size: .7rem; }
+
+.profile-main { max-width: 900px; margin: auto; padding: 112px 24px 96px !important; }
+.profile-hero { display: grid; grid-template-columns: 92px 1fr auto; align-items: center; gap: 20px; padding: 28px; border: 1px solid #e3e8f0; border-radius: 22px; background: white; box-shadow: 0 10px 32px rgba(20,40,75,.07); }
+.profile-avatar { display: grid; width: 92px; height: 92px; place-items: center; border-radius: 50%; color: white; background: linear-gradient(145deg, #0052cc, #7649d5); font: 800 1.45rem "Plus Jakarta Sans", sans-serif; }
+.profile-hero h1 { margin: 0 0 6px; color: #14213a; font: 800 clamp(1.7rem, 4vw, 2.25rem) "Plus Jakarta Sans", sans-serif; letter-spacing: -.04em; }
+.profile-hero p:last-child { margin: 0; color: var(--muted); font-size: .88rem; }
+.profile-hero > button { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--border); border-radius: 10px; color: var(--primary); background: white; font-weight: 700; }
+.profile-notice { margin-top: 18px; padding: 13px 16px; border-radius: 10px; color: #174b35; background: #e8f7ef; font-size: .86rem; }
+.settings-layout { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 34px; }
+.settings-section h2 { margin: 0 0 12px; color: #28354b; font: 700 1rem "Plus Jakarta Sans", sans-serif; }
+.settings-card { overflow: hidden; border: 1px solid #e3e8f0; border-radius: 16px; background: white; }
+.settings-card button { display: grid; grid-template-columns: 42px 1fr 20px; align-items: center; gap: 12px; width: 100%; min-height: 78px; padding: 12px 16px; border: 0; border-bottom: 1px solid #edf0f4; color: #32405a; background: white; text-align: left; }
+.settings-card button:last-child { border-bottom: 0; }
+.settings-card button:hover { background: #f8faff; }
+.setting-icon { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 11px; color: var(--primary); background: var(--primary-soft); }
+.setting-copy { display: flex; flex-direction: column; gap: 4px; }
+.setting-copy strong { font-size: .9rem; }
+.setting-copy small { color: var(--muted); font-size: .75rem; }
+.sign-out-button { display: flex; align-items: center; gap: 9px; margin-top: 28px; min-height: 46px; padding: 0 17px; border: 1px solid #f0cbd2; border-radius: 10px; color: #b32844; background: #fff7f8; font-weight: 700; }
+
 @media (max-width: 1023px) {
   .destination-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero { min-height: 510px; }
@@ -395,6 +464,22 @@ main { padding-top: 72px; }
   .mobile-nav .active { color: white; }
   .nav-icon { position: relative; line-height: 0; }
   .nav-icon b { position: absolute; top: -5px; right: -8px; display: grid; width: 16px; height: 16px; place-items: center; border-radius: 50%; color: white; background: #d02d51; font-size: 9px; }
+  .subpage { padding-bottom: 78px; }
+  .subpage-header-inner { height: 64px; padding: 0 14px; }
+  .subpage .subpage-brand .brand-mark { width: 34px; height: 34px; }
+  .subpage main { padding-top: 64px; }
+  .subpage-nav { display: grid; }
+  .chat-main { padding: 92px 16px 190px !important; }
+  .chat-intro { align-items: flex-start; }
+  .quick-ideas { grid-template-columns: 1fr; margin-left: 44px; }
+  .quick-ideas button { min-height: 56px; }
+  .message-bubble { max-width: 86%; }
+  .chat-composer { bottom: 78px; padding: 10px 12px 12px; }
+  .profile-main { padding: 88px 16px 112px !important; }
+  .profile-hero { grid-template-columns: 74px 1fr; padding: 20px; }
+  .profile-avatar { width: 74px; height: 74px; }
+  .profile-hero > button { grid-column: 1 / -1; justify-content: center; }
+  .settings-layout { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 430px) {
