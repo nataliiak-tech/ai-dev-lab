@@ -1,3 +1,5 @@
+"use client";
+
 import { useMemo, useState } from "react";
 import { categories, destinations } from "./data";
 import { Icon } from "./icons";
