@@ -1,24 +1,22 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap");
-
 :root {
-  color: #191c1e;
-  background: #f8f9fb;
-  font-family: "Inter", system-ui, sans-serif;
+  color: #1d1d1f;
+  background: #f5f5f7;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
   font-synthesis: none;
-  --primary: #0052cc;
-  --primary-dark: #003d9b;
-  --primary-soft: #e6effc;
+  --primary: #0071e3;
+  --primary-dark: #0058b0;
+  --primary-soft: #eaf4ff;
   --surface: #ffffff;
-  --surface-muted: #f4f5f7;
-  --border: #dfe1e6;
-  --text: #191c1e;
-  --muted: #59606d;
-  --focus: 0 0 0 4px rgba(0, 82, 204, 0.16);
+  --surface-muted: #f5f5f7;
+  --border: rgba(0, 0, 0, 0.1);
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --focus: 0 0 0 4px rgba(0, 113, 227, 0.18);
 }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; min-width: 320px; min-height: 100vh; }
+body { margin: 0; min-width: 320px; min-height: 100vh; background: #f5f5f7; }
 button, input { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
@@ -491,4 +489,161 @@ main { padding-top: 72px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}
+
+/* Apple-inspired visual system: original FindYourWay layout, calmer materials. */
+.brand,
+.hero h1,
+.section-heading h2,
+.saved-summary h2,
+.card-content h3,
+.empty-state h3,
+.assistant-panel h2,
+.chat-intro h1,
+.profile-avatar,
+.profile-hero h1,
+.settings-section h2 {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+}
+
+.app-header,
+.subpage-header {
+  border-bottom-color: rgba(0, 0, 0, .08);
+  background: rgba(251, 251, 253, .78);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+
+.brand-mark {
+  border-radius: 11px;
+  background: linear-gradient(145deg, #111113, #3a3a3c);
+}
+
+.avatar,
+.profile-avatar {
+  background: linear-gradient(145deg, #1d1d1f, #636366);
+}
+
+.hero {
+  background:
+    radial-gradient(circle at 82% 8%, rgba(178, 214, 255, .55), transparent 30%),
+    radial-gradient(circle at 10% 88%, rgba(229, 229, 234, .72), transparent 34%),
+    linear-gradient(145deg, #fbfbfd 0%, #ffffff 52%, #f5f5f7 100%);
+}
+
+.hero::after { border-color: rgba(0, 113, 227, .045); }
+.hero h1,
+.section-heading h2,
+.profile-hero h1,
+.chat-intro h1 { color: #1d1d1f; }
+
+.search-form {
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .09);
+}
+
+.search-form:focus-within {
+  box-shadow: var(--focus), 0 14px 40px rgba(0, 0, 0, .09);
+}
+
+.filter {
+  border-radius: 999px;
+  color: #424245;
+  background: #e8e8ed;
+}
+
+.filter:hover {
+  border-color: rgba(0, 113, 227, .3);
+  background: #e1e1e6;
+}
+
+.destination-card {
+  border-color: rgba(0, 0, 0, .08);
+  border-radius: 22px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .055);
+}
+
+.destination-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .11);
+}
+
+.price {
+  color: #1d1d1f;
+  background: rgba(255, 255, 255, .82);
+  backdrop-filter: saturate(180%) blur(14px);
+}
+
+.save-button:hover { color: #ff375f; }
+.save-button.saved { background: #ff375f; }
+.rating { color: #ff9f0a; }
+
+.saved-summary {
+  background:
+    radial-gradient(circle at 85% 10%, rgba(255, 255, 255, .14), transparent 28%),
+    linear-gradient(120deg, #1d1d1f, #3a3a3c);
+}
+
+.assistant-fab {
+  border: 1px solid rgba(255, 255, 255, .75);
+  background: rgba(29, 29, 31, .92);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .22);
+  backdrop-filter: saturate(180%) blur(16px);
+}
+
+.assistant-icon {
+  border-radius: 13px;
+  color: #0071e3;
+  background: #eaf4ff;
+}
+
+.assistant-label { color: #0071e3; }
+.subpage { background: #f5f5f7; }
+
+.message-avatar { background: #1d1d1f; }
+
+.message-bubble {
+  border-radius: 20px 20px 20px 6px;
+  color: #1d1d1f;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, .06);
+}
+
+.quick-ideas button {
+  border-color: rgba(0, 0, 0, .08);
+  border-radius: 18px;
+  color: #1d1d1f;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .045);
+}
+
+.chat-composer {
+  background: rgba(251, 251, 253, .82);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+
+.profile-hero {
+  border-color: rgba(0, 0, 0, .08);
+  border-radius: 24px;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, .06);
+}
+
+.settings-card {
+  border-color: rgba(0, 0, 0, .08);
+  border-radius: 20px;
+}
+
+.settings-card button {
+  border-bottom-color: rgba(0, 0, 0, .07);
+  color: #1d1d1f;
+}
+
+.settings-card button:hover { background: #f5f5f7; }
+
+@media (max-width: 767px) {
+  .mobile-nav {
+    border-color: rgba(255, 255, 255, .72);
+    color: #6e6e73;
+    background: rgba(251, 251, 253, .86);
+    backdrop-filter: saturate(180%) blur(20px);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, .16);
+  }
+
+  .mobile-nav .active { color: #0071e3; }
 }
