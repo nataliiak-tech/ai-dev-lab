@@ -6,140 +6,45 @@ import { Icon } from "./icons";
 
 function Header() {
   return (
-    <header className="app-header">
-      <div className="header-inner">
-        <a className="brand" href="#top" aria-label="FindYourWay home">
-          <span className="brand-mark"><Icon name="compass" size={26} /></span>
-          <span>FindYourWay</span>
+    <header className="store-header">
+      <div className="store-header-inner">
+        <a className="store-logo" href="#top" aria-label="FindYourWay home">
+          <Icon name="compass" size={20} />
         </a>
-        <nav className="desktop-nav" aria-label="Primary navigation">
-          <a className="active" href="#discover">Discover</a>
-          <a href="#favorites">Saved trips</a>
-          <a className="profile-button" href="/profile/">
-            <span className="avatar">NK</span>
-            <span>My profile</span>
-          </a>
+        <nav aria-label="Primary navigation">
+          <a href="#discover">Destinations</a>
+          <a href="#stories">Journeys</a>
+          <a href="/chat/">AI Guide</a>
+          <a href="/profile/">Account</a>
         </nav>
+        <a className="store-account" href="/profile/" aria-label="Open account">
+          <Icon name="user" size={19} />
+        </a>
       </div>
     </header>
   );
 }
 
-function Hero({ query, setQuery }) {
-  function submitSearch(event) {
-    event.preventDefault();
-    document.getElementById("destinations")?.scrollIntoView({ behavior: "smooth" });
-  }
-
-  return (
-    <section className="hero" id="top">
-      <div className="hero-copy">
-        <p className="eyebrow">Your next story starts here</p>
-        <h1>Where will you go next?</h1>
-        <p className="hero-description">
-          Explore hand-picked destinations and find a journey that feels exactly right.
-        </p>
-      </div>
-      <form className="search-form" onSubmit={submitSearch} role="search">
-        <Icon name="search" size={22} />
-        <label className="sr-only" htmlFor="destination-search">Search destinations</label>
-        <input
-          id="destination-search"
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search a city, country, or experience"
-          type="search"
-          value={query}
-        />
-        <button type="submit">Explore <Icon name="arrow" size={18} /></button>
-      </form>
-      <div className="hero-notes" aria-label="Travel planning benefits">
-        <span>Curated places</span>
-        <span>Transparent prices</span>
-        <span>Personal guidance</span>
-      </div>
-    </section>
-  );
-}
-
-function Filters({ activeCategory, setActiveCategory }) {
-  return (
-    <div className="filters" aria-label="Destination categories">
-      {categories.map((category) => (
-        <button
-          aria-pressed={activeCategory === category.id}
-          className={activeCategory === category.id ? "filter active" : "filter"}
-          key={category.id}
-          onClick={() => setActiveCategory(category.id)}
-          type="button"
-        >
-          <Icon name={category.icon} size={18} />
-          {category.id}
-        </button>
-      ))}
-    </div>
-  );
-}
-
 function DestinationCard({ destination, isSaved, onToggleSave }) {
   return (
-    <article className="destination-card">
-      <div className="card-image">
-        <img
-          alt={destination.alt}
-          height="450"
-          loading="lazy"
-          src={destination.image}
-          width="800"
-        />
-        <span className="price">From ${destination.price.toLocaleString()}</span>
-        <button
-          aria-label={`${isSaved ? "Remove" : "Save"} ${destination.name}`}
-          aria-pressed={isSaved}
-          className={isSaved ? "save-button saved" : "save-button"}
-          onClick={() => onToggleSave(destination.id)}
-          type="button"
-        >
-          <Icon name="heart" size={20} />
-        </button>
+    <article className="store-card">
+      <img alt={destination.alt} loading="lazy" src={destination.image} />
+      <div className="store-card-shade" />
+      <div className="store-card-copy">
+        <p>{destination.country}</p>
+        <h3>{destination.name}</h3>
+        <span>From ${destination.price.toLocaleString()} · {destination.rating.toFixed(1)} ★</span>
       </div>
-      <div className="card-content">
-        <div>
-          <h3>{destination.name}</h3>
-          <p>{destination.country}</p>
-        </div>
-        <div className="rating" aria-label={`${destination.rating} out of 5 stars`}>
-          <Icon name="star" size={16} />
-          <span>{destination.rating.toFixed(1)}</span>
-        </div>
-      </div>
-    </article>
-  );
-}
-
-function Assistant() {
-  return (
-      <a
-        aria-label="Open travel assistant"
-        className="assistant-fab"
-        href="/chat/"
+      <button
+        aria-label={`${isSaved ? "Remove" : "Save"} ${destination.name}`}
+        aria-pressed={isSaved}
+        className={isSaved ? "store-save saved" : "store-save"}
+        onClick={() => onToggleSave(destination.id)}
+        type="button"
       >
-        <Icon name="sparkles" size={23} />
-        <span>Ask your travel advisor</span>
-      </a>
-  );
-}
-
-function MobileNavigation({ savedCount }) {
-  return (
-    <nav className="mobile-nav" aria-label="Mobile navigation">
-      <a className="active" href="#top"><Icon name="home" /><span>Home</span></a>
-      <a href="/chat/"><Icon name="sparkles" /><span>AI Guide</span></a>
-      <a href="#favorites">
-        <span className="nav-icon"><Icon name="bookmark" />{savedCount > 0 && <b>{savedCount}</b>}</span>
-        <span>Saved</span>
-      </a>
-      <a href="/profile/"><Icon name="user" /><span>Profile</span></a>
-    </nav>
+        <Icon name="heart" size={19} />
+      </button>
+    </article>
   );
 }
 
@@ -148,84 +53,151 @@ export default function App() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [saved, setSaved] = useState(new Set([1]));
 
-  const filteredDestinations = useMemo(() => {
-    const normalizedQuery = query.trim().toLowerCase();
-    return destinations.filter((destination) => {
-      const matchesCategory =
-        activeCategory === "All" || destination.category === activeCategory;
-      const matchesQuery =
-        normalizedQuery.length === 0 ||
-        `${destination.name} ${destination.country} ${destination.category}`
-          .toLowerCase()
-          .includes(normalizedQuery);
-      return matchesCategory && matchesQuery;
+  const filtered = useMemo(() => {
+    const value = query.trim().toLowerCase();
+    return destinations.filter((item) => {
+      const categoryMatch = activeCategory === "All" || item.category === activeCategory;
+      const queryMatch = !value || `${item.name} ${item.country} ${item.category}`.toLowerCase().includes(value);
+      return categoryMatch && queryMatch;
     });
   }, [activeCategory, query]);
 
   function toggleSaved(id) {
     setSaved((current) => {
       const next = new Set(current);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
+      next.has(id) ? next.delete(id) : next.add(id);
       return next;
     });
   }
 
   return (
-    <>
+    <div className="store-site">
       <Header />
       <main>
-        <Hero query={query} setQuery={setQuery} />
-        <section className="discover-section" id="discover">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">Thoughtfully selected</p>
-              <h2>Destinations worth the journey</h2>
+        <section className="store-hero" id="top">
+          <div className="store-hero-media" />
+          <div className="store-hero-copy">
+            <p className="store-kicker">FindYourWay</p>
+            <h1>Go somewhere<br />worth remembering.</h1>
+            <p>Exceptional places, thoughtfully selected. A simpler way to discover your next journey.</p>
+            <div className="store-actions">
+              <a className="store-primary" href="#discover">Explore destinations</a>
+              <a className="store-link" href="/chat/">Plan with AI <span>›</span></a>
             </div>
-            <p>Beautiful places, clear pricing, and fewer decisions between you and your trip.</p>
           </div>
-          <Filters activeCategory={activeCategory} setActiveCategory={setActiveCategory} />
-          <div aria-live="polite" className="results-meta">
-            {filteredDestinations.length} {filteredDestinations.length === 1 ? "destination" : "destinations"}
+        </section>
+
+        <section className="store-intro">
+          <p className="store-kicker">Travel, reconsidered.</p>
+          <h2>Less searching.<br /><span>More feeling.</span></h2>
+          <p className="store-intro-text">We bring together inspiring stays, distinct landscapes and local character—so every choice feels personal from the start.</p>
+        </section>
+
+        <section className="store-discover" id="discover">
+          <div className="store-section-title">
+            <div>
+              <p className="store-kicker">The latest places</p>
+              <h2>Destinations to dream about.</h2>
+            </div>
+            <form
+              className="store-search"
+              onSubmit={(event) => {
+                event.preventDefault();
+                document.getElementById("destination-grid")?.scrollIntoView({ behavior: "smooth" });
+              }}
+              role="search"
+            >
+              <Icon name="search" size={18} />
+              <label className="sr-only" htmlFor="store-search">Search destinations</label>
+              <input id="store-search" onChange={(event) => setQuery(event.target.value)} placeholder="Search" type="search" value={query} />
+            </form>
           </div>
-          {filteredDestinations.length > 0 ? (
-            <div className="destination-grid" id="destinations">
-              {filteredDestinations.map((destination) => (
-                <DestinationCard
-                  destination={destination}
-                  isSaved={saved.has(destination.id)}
-                  key={destination.id}
-                  onToggleSave={toggleSaved}
-                />
+
+          <div className="store-filters">
+            {categories.map((category) => (
+              <button
+                aria-pressed={activeCategory === category.id}
+                className={activeCategory === category.id ? "active" : ""}
+                key={category.id}
+                onClick={() => setActiveCategory(category.id)}
+                type="button"
+              >
+                {category.id}
+              </button>
+            ))}
+          </div>
+
+          {filtered.length ? (
+            <div className="store-grid" id="destination-grid">
+              {filtered.map((destination) => (
+                <DestinationCard destination={destination} isSaved={saved.has(destination.id)} key={destination.id} onToggleSave={toggleSaved} />
               ))}
             </div>
           ) : (
-            <div className="empty-state">
-              <Icon name="compass" size={30} />
-              <h3>No destination found</h3>
-              <p>Try a different place or browse all categories.</p>
-              <button
-                onClick={() => {
-                  setQuery("");
-                  setActiveCategory("All");
-                }}
-                type="button"
-              >
-                Show all destinations
-              </button>
+            <div className="store-empty">
+              <h3>No place found.</h3>
+              <p>Try another destination or show everything.</p>
+              <button onClick={() => { setQuery(""); setActiveCategory("All"); }} type="button">Show all</button>
             </div>
           )}
         </section>
-        <section className="saved-summary" id="favorites">
-          <div>
-            <p className="eyebrow">Your shortlist</p>
-            <h2>{saved.size ? `${saved.size} saved ${saved.size === 1 ? "place" : "places"}` : "Save places you love"}</h2>
+
+        <section className="store-feature store-feature-dark" id="stories">
+          <div className="store-feature-copy">
+            <p className="store-kicker">The AI travel guide</p>
+            <h2>Ideas that understand you.</h2>
+            <p>Tell Alex what kind of trip you want. Get a focused plan shaped around your dates, budget and pace.</p>
+            <a href="/chat/">Start a conversation <span>›</span></a>
           </div>
-          <p>Keep your favorite ideas together while you decide where to go.</p>
+          <div className="store-phone" aria-hidden="true">
+            <div className="store-phone-top" />
+            <div className="store-chat-line short">A different kind of city break?</div>
+            <div className="store-chat-line answer">Try Copenhagen for design, food and effortless cycling.</div>
+            <div className="store-chat-line short last">Build my weekend plan</div>
+          </div>
+        </section>
+
+        <section className="store-feature store-feature-image">
+          <div className="store-feature-photo" />
+          <div className="store-feature-copy">
+            <p className="store-kicker">Slow travel</p>
+            <h2>Stay longer.<br />Notice more.</h2>
+            <p>Thoughtful itineraries leave space for the unplanned—the coffee around the corner, the quiet beach, the road you take twice.</p>
+            <a href="#discover">Find your place <span>›</span></a>
+          </div>
+        </section>
+
+        <section className="store-values">
+          <div>
+            <Icon name="sparkles" size={26} />
+            <h3>Curated with care.</h3>
+            <p>Fewer places, better choices.</p>
+          </div>
+          <div>
+            <Icon name="shield" size={26} />
+            <h3>Clear from the start.</h3>
+            <p>Simple pricing, useful context.</p>
+          </div>
+          <div>
+            <Icon name="heart" size={26} />
+            <h3>Made for you.</h3>
+            <p>Save {saved.size} {saved.size === 1 ? "favourite" : "favourites"} and shape your journey.</p>
+          </div>
+        </section>
+
+        <section className="store-final" id="favorites">
+          <p className="store-kicker">Your next journey</p>
+          <h2>Somewhere is waiting.</h2>
+          <p>Start with one place. We’ll help with the rest.</p>
+          <a className="store-primary" href="/chat/">Plan your trip</a>
         </section>
       </main>
-      <Assistant />
-      <MobileNavigation savedCount={saved.size} />
-    </>
+
+      <footer className="store-footer">
+        <a className="store-logo" href="#top"><Icon name="compass" size={18} /></a>
+        <p>FindYourWay. Travel with intention.</p>
+        <div><a href="#discover">Destinations</a><a href="/chat/">AI Guide</a><a href="/profile/">Account</a></div>
+      </footer>
+    </div>
   );
 }
